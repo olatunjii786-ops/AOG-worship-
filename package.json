@@ -1,0 +1,22 @@
+{
+  "name": "aog-worship",
+  "version": "1.0.0",
+  "description": "AOG Worship presenter",
+  "main": "main.js",
+  "author": "AOG",
+  "scripts": {
+    "start": "electron .",
+    "dist": "electron-builder --win portable --ia32"
+  },
+  "devDependencies": {
+    "electron": "22.3.27",
+    "electron-builder": "24.13.3"
+  },
+  "build": {
+    "appId": "org.aog.worship",
+    "productName": "AOG Worship",
+    "files": ["main.js", "preload.js", "index.html", "package.json"],
+    "win": { "target": "portable" },
+    "portable": { "artifactName": "AOG-Worship.exe" }
+  }
+}
