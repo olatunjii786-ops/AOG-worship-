@@ -47,6 +47,8 @@ function createWindow() {
 
   win.webContents.on('did-create-window', child => {
     child.setMenuBarVisibility(false);
+    // Give keyboard focus back to the control window so typing keeps working.
+    setTimeout(() => { if (win && !win.isDestroyed()) win.focus(); }, 600);
     const ext = otherDisplay();
     if (ext) {
       child.setBounds(ext.bounds);
